@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Книги - Админ</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
+</head>
+<body>
+<div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+<h1>Управление книгами</h1>
+<a th:href="@{/}">← Главная админ панель</a> | <a th:href="@{/books/new}">Добавить книгу</a>
+<table>
+    <tr>
+        <th>Название</th>
+        <th>Автор</th>
+        <th>Жанр</th>
+        <th>Год</th>
+        <th>Страниц</th>
+        <th>Действия</th>
+    </tr>
+    <tr th:each="book : ${books}">
+        <td th:text="${book.title}"></td>
+        <td th:text="${book.author.name}"></td>
+        <td th:text="${book.genre.name}"></td>
+        <td th:text="${book.publishedYear}"></td>
+        <td th:text="${book.pageCount}"></td>
+        <td>
+            <a th:href="@{/books/edit/{id}(id=${book.id})}">Редактировать</a> |
+            <a th:href="@{/books/delete/{id}(id=${book.id})}">Удалит��</a> |
+            <a th:href="@{/catalog/details/{id}(id=${book.id})}">Подробнее</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title th:text="${book.id} ? 'Редактировать книгу' : 'Добавить книгу'"></title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <link rel="icon" type="image/png" href="/images/favicon.png" />
+</head>
+<body>
+<h1 th:text="${book.id} ? 'Редактировать книгу' : 'Добавить новую книгу'"></h1>
+<form th:with="actionUrl=${book.id != null and book.id > 0} ? '/books/update/' + ${book.id} : '/books'" th:action="@{${actionUrl}}" th:object="${book}" method="post" enctype="multipart/form-data">
+  <label>Название:</label>
+  <input type="text" th:field="*{title}" required/>
+  <label>Автор:</label>
+  <select th:field="*{author.id}" required>
+    <option th:each="author : ${authors}" th:value="${author.id}" th:text="${author.name}"></option>
+  </select>
+  <label>Жанр:</label>
+  <select th:field="*{genre.id}" required>
+    <option th:each="genre : ${genres}" th:value="${genre.id}" th:text="${genre.name}"></option>
+  </select>
+  <label>Количество страниц:</label>
+  <input type="number" th:field="*{pageCount}" min="1" max="10000"/>
+
+  <label>Год выпуска:</label>
+  <input type="number" th:field="*{publishedYear}" min="1000" max="2100"/>
+
+  <label>Описание:</label>
+  <textarea th:field="*{description}" rows="4"></textarea>
+
+  <label>PDF-файл:</label>
+  <input type="file" name="pdfFile" accept="application/pdf"/>
+  
+  <label>Обложка книги:</label>
+  <input type="file" name="coverFile" accept="image/*"/>
+  <div th:if="${book.coverImage}" class="current-cover">
+    <p>Текущая обложка:</p>
+    <img th:src="@{${book.coverImage}}" alt="Обложка книги" style="max-width: 200px; max-height: 300px;"/>
+  </div>
+  
+  <button type="submit">Сохранить</button>
+</form>
+<a th:href="@{/}">← Главная админ панель</a> | <a th:href="@{/books}">Назад к книгам</a>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Жанры</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <link rel="icon" type="image/png" href="/images/favicon.png" />
+</head>
+<body>
+<div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+<h1>Жанры</h1>
+<a th:href="@{/}">← Главная админ панель</a> | <a th:href="@{/genres/new}">Добавить жанр</a>
+<table>
+  <tr>
+    <th>Название</th>
+    <th>Действия</th>
+  </tr>
+  <tr th:each="genre : ${genres}">
+    <td th:text="${genre.name}"></td>
+    <td>
+      <a th:href="@{/genres/delete/{id}(id=${genre.id})}">Удалить</a>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

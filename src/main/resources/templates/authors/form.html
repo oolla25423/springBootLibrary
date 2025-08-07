@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Добавить автора</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <link rel="icon" type="image/png" href="/images/favicon.png" />
+</head>
+<body>
+<h1>Добавить нового автора</h1>
+<form th:object="${author}" th:action="@{/authors}" method="post">
+  <label>Имя:</label>
+  <input type="text" th:field="*{name}" required/>
+  <label>Info (не более 4000 символов):</label>
+  <textarea th:field="*{info}" rows="4" cols="40"></textarea>
+  <button type="submit">Сохранить</button>
+</form>
+<a th:href="@{/}">← Главная админ панель</a> | <a th:href="@{/authors}">Назад к авторам</a>
+</body>
+</html>

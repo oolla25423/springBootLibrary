@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Добавить жанр</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <link rel="icon" type="image/png" href="/images/favicon.png" />
+</head>
+<body>
+<h1>Добавить новый жанр</h1>
+<form th:object="${genre}" th:action= "@{/genres}" method="post">
+  <label>Название:</label>
+  <input type="text" th:field="*{name}" required/>
+  <button type="submit">Сохранить</button>
+</form>
+<a th:href="@{/}">← Главная админ панель</a> | <a th:href="@{/genres}">Назад к жанрам</a>
+</body>
+</html>

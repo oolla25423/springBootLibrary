@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Авторы</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <link rel="icon" type="image/png" href="/images/favicon.png" />
+</head>
+<body>
+<div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+<h1>Авторы</h1>
+<a th:href="@{/}">← Главная админ панель</a> | <a th:href="@{/authors/new}">Добавить автора</a>
+<table>
+  <tr>
+    <th>Имя</th>
+
+    <th>Действия</th>
+  </tr>
+  <tr th:each="author : ${authors}">
+    <td th:text="${author.name}"></td>
+
+    <td>
+      <a th:href="@{/authors/delete/{id}(id=${author.id})}">Удалить</a>
+    </td>
+  </tr>
+</table>
+</body>
+</html>
